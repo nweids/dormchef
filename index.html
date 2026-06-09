@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DormChef | Smart Recipes for College Students</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --green:#10B981;
+    --green-dark:#059669;
+    --orange:#F97316;
+    --dark:#0F172A;
+    --cream:#FFFDF7;
+    --gray:#64748B;
+    --light:#F8FAFC;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:var(--cream);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+.container{
+    width:min(1200px,90%);
+    margin:auto;
+}
+
+nav{
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid #e2e8f0;
+}
+
+.nav-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 0;
+}
+
+.logo{
+    font-family:'Poppins',sans-serif;
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--green);
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:600;
+}
+
+.hero{
+    padding:80px 0;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16,185,129,.95),
+            rgba(5,150,105,.95)
+        );
+    color:white;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.hero h1{
+    font-family:'Poppins';
+    font-size:4rem;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+.search-box{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    display:flex;
+    gap:10px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    font-size:1rem;
+}
+
+.btn{
+    background:var(--orange);
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.hero-card{
+    background:white;
+    color:var(--dark);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.15);
+}
+
+.hero-card h3{
+    margin-bottom:10px;
+}
+
+.section{
+    padding:80px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-family:'Poppins';
+    font-size:2.5rem;
+    margin-bottom:50px;
+}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.filter{
+    padding:12px 18px;
+    border-radius:999px;
+    background:white;
+    border:2px solid var(--green);
+    color:var(--green);
+    font-weight:600;
+}
+
+.recipes-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.recipe-card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.recipe-card:hover{
+    transform:translateY(-8px);
+}
+
+.recipe-image{
+    height:180px;
+    background:linear-gradient(
+    135deg,
+    var(--green),
+    var(--orange));
+}
+
+.recipe-content{
+    padding:20px;
+}
+
+.recipe-title{
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    color:var(--gray);
+    font-size:.9rem;
+}
+
+.generator{
+    background:white;
+    border-radius:25px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+}
+
+textarea{
+    width:100%;
+    min-height:120px;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    margin-bottom:15px;
+    resize:none;
+    font-family:inherit;
+}
+
+.output{
+    margin-top:25px;
+    background:var(--light);
+    padding:25px;
+    border-radius:15px;
+    display:none;
+}
+
+.meal-plan{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+.day{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.footer{
+    background:var(--dark);
+    color:white;
+    padding:50px 0;
+    text-align:center;
+}
+
+@media(max-width:900px){
+.hero-content{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:2.8rem;
+}
+
+.search-box{
+flex-direction:column;
+}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav-wrapper">
+<div class="logo">🍳 DormChef</div>
+
+<div class="nav-links">
+<a href="#">Recipes</a>
+<a href="#">Meal Plans</a>
+<a href="#">AI Generator</a>
+<a href="#">Community</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container hero-content">
+
+<div>
+<h1>Eat Better. Spend Less. Cook Anywhere.</h1>
+
+<p>
+Discover nutritious, dorm-friendly recipes designed for students with limited ingredients, budgets, and kitchen equipment.
+</p>
+
+<div class="search-box">
+<input
+type="text"
+placeholder="I have eggs, ramen, spinach..."
+>
+<button class="btn">Find Recipes</button>
+</div>
+</div>
+
+<div class="hero-card">
+<h3>🔥 Trending Dorm Recipe</h3>
+
+<h2>Ramen Carbonara</h2>
+
+<p>
+Transform instant ramen into a creamy high-protein meal with eggs, parmesan, and spinach.
+</p>
+
+<br>
+
+<p><strong>Protein:</strong> 24g</p>
+<p><strong>Cost:</strong> $2.15</p>
+<p><strong>Time:</strong> 10 mins</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title">Popular Filters</h2>
+
+<div class="filters">
+<div class="filter">Microwave Only</div>
+<div class="filter">Under $3</div>
+<div class="filter">High Protein</div>
+<div class="filter">Vegetarian</div>
+<div class="filter">Air Fryer</div>
+<div class="filter">5 Minute Meals</div>
+<div class="filter">Meal Prep</div>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title">Featured Recipes</h2>
+
+<div class="recipes-grid">
+
+<div class="recipe-card">
+<div class="recipe-image"></div>
+<div class="recipe-content">
+<div class="recipe-title">Protein Overnight Oats</div>
+<div class="stats">
+<span>15g Protein</span>
+<span>$1.20</span>
+<span>5 min</span>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<div class="recipe-image"></div>
+<div class="recipe-content">
+<div class="recipe-title">Microwave Egg Fried Rice</div>
+<div class="stats">
+<span>22g Protein</span>
+<span>$2.00</span>
+<span>8 min</span>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<div class="recipe-image"></div>
+<div class="recipe-content">
+<div class="recipe-title">Mediterranean Power Bowl</div>
+<div class="stats">
+<span>20g Protein</span>
+<span>$2.75</span>
+<span>10 min</span>
+</div>
+</div>
+</div>
+
+<div class="recipe-card">
+<div class="recipe-image"></div>
+<div class="recipe-content">
+<div class="recipe-title">Buffalo Chicken Wrap</div>
+<div class="stats">
+<span>32g Protein</span>
+<span>$3.40</span>
+<span>7 min</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title">AI Recipe Generator</h2>
+
+<div class="generator">
+
+<textarea id="ingredients"
+placeholder="Example: eggs, ramen noodles, spinach, soy sauce"></textarea>
+
+<button class="btn" onclick="generateRecipe()">
+Generate Recipe
+</button>
+
+<div class="output" id="recipeOutput"></div>
+
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+
+<h2 class="section-title">Weekly Meal Plan</h2>
+
+<div class="meal-plan">
+
+<div class="day">
+<h3>Monday</h3>
+<p>Protein Oats</p>
+</div>
+
+<div class="day">
+<h3>Tuesday</h3>
+<p>Chicken Rice Bowl</p>
+</div>
+
+<div class="day">
+<h3>Wednesday</h3>
+<p>Chickpea Power Bowl</p>
+</div>
+
+<div class="day">
+<h3>Thursday</h3>
+<p>Ramen Carbonara</p>
+</div>
+
+<div class="day">
+<h3>Friday</h3>
+<p>Buffalo Wrap</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<h2>DormChef</h2>
+<p>
+Helping students cook smarter, eat healthier, and save money.
+</p>
+</div>
+</footer>
+
+<script>
+function generateRecipe(){
+
+const ingredients =
+document.getElementById("ingredients").value;
+
+const output =
+document.getElementById("recipeOutput");
+
+if(!ingredients.trim()){
+output.style.display="block";
+output.innerHTML =
+"<strong>Please enter some ingredients.</strong>";
+return;
+}
+
+output.style.display="block";
+
+output.innerHTML = `
+<h3>🥘 Suggested Recipe</h3>
+
+<p>
+Using <strong>${ingredients}</strong>,
+create a protein-rich dorm meal:
+</p>
+
+<ul>
+<li>Cook ramen in microwave-safe bowl.</li>
+<li>Stir in beaten egg while hot.</li>
+<li>Add spinach and soy sauce.</li>
+<li>Mix until creamy and fully cooked.</li>
+<li>Top with any available protein.</li>
+</ul>
+
+<p>
+<strong>Estimated Nutrition:</strong><br>
+Protein: 22–28g<br>
+Calories: 450–550<br>
+Fiber: 5–8g
+</p>
+
+<p>
+💡 Add frozen vegetables or canned chicken
+for an even better meal.
+</p>
+`;
+}
+</script>
+
+</body>
+</html>
