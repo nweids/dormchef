@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DormEats — Real Food for Real Students</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────── */
+:root {
+--green: #1B3A2D;
+--lime: #B8E04A;
+--oat: #F7F2E8;
+--terra: #D4603A;
+--cream: #FAFAF7;
+--muted: #7A8C7E;
+--card-bg: #FFFFFF;
+--border: #E4DDD0;
+--shadow: 0 2px 16px rgba(27,58,45,.08);
+--r: 14px;
+--font-d: 'Syne', sans-serif;
+--font-b: 'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: var(--font-b);
+background: var(--oat);
+color: var(--green);
+min-height: 100vh;
+}
+
+/* ─── NAV ──────────────────────────────────── */
+nav {
+background: var(--green);
+padding: 0 32px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+height: 60px;
+position: sticky;
+top: 0;
+z-index: 100;
+box-shadow: 0 2px 20px rgba(0,0,0,.25);
+}
+
+.logo {
+font-family: var(--font-d);
+font-weight: 800;
+font-size: 1.4rem;
+color: var(--lime);
+letter-spacing: -0.5px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.logo span { color: #fff; }
+
+.nav-links {
+display: flex;
+gap: 28px;
+list-style: none;
+}
+
+.nav-links a {
+color: rgba(255,255,255,.75);
+text-decoration: none;
+font-size: .85rem;
+font-weight: 500;
+letter-spacing: .3px;
+transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--lime); }
+
+.nav-cta {
+background: var(--lime);
+color: var(--green) !important;
+padding: 7px 18px;
+border-radius: 50px;
+font-weight: 700 !important;
+}
+
+/* ─── HERO ──────────────────────────────────── */
+.hero {
+background: var(--green);
+color: #fff;
+padding: 72px 32px 80px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse 70% 60% at 50% 110%, rgba(184,224,74,.18) 0%, transparent 70%);
+}
+
+.hero-eyebrow {
+font-size: .8rem;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(--lime);
+margin-bottom: 16px;
+}
+
+.hero h1 {
+font-family: var(--font-d);
+font-size: clamp(2.4rem, 6vw, 4rem);
+font-weight: 800;
+line-height: 1.1;
+margin-bottom: 18px;
+position: relative;
+}
+
+.hero h1 em {
+font-style: normal;
+color: var(--lime);
+}
+
+.hero p {
+font-size: 1.05rem;
+color: rgba(255,255,255,.72);
+max-width: 540px;
+margin: 0 auto 36px;
+line-height: 1.6;
+position: relative;
+}
+
+/* ─── HERO SEARCH ────────────────────────── */
+.hero-search {
+display: flex;
+max-width: 560px;
+margin: 0 auto;
+background: #fff;
+border-radius: 50px;
+overflow: hidden;
+box-shadow: 0 8px 40px rgba(0,0,0,.25);
+position: relative;
+}
+
+.hero-search input {
+flex: 1;
+border: none;
+outline: none;
+padding: 16px 24px;
+font-size: .95rem;
+font-family: var(--font-b);
+color: var(--green);
+background: transparent;
+}
+
+.hero-search input::placeholder { color: #aaa; }
+
+.hero-search button {
+background: var(--lime);
+border: none;
+cursor: pointer;
+padding: 0 28px;
+font-family: var(--font-d);
+font-weight: 700;
+font-size: .9rem;
+color: var(--green);
+transition: background .2s;
+white-space: nowrap;
+}
+
+.hero-search button:hover { background: #a8d038; }
+
+/* ─── QUICK STATS ───────────────────────── */
+.stats-bar {
+background: var(--lime);
+padding: 16px 32px;
+display: flex;
+justify-content: center;
+gap: 48px;
+flex-wrap: wrap;
+}
+
+.stat {
+display: flex;
+align-items: center;
+gap: 10px;
+color: var(--green);
+}
+
+.stat-num {
+font-family: var(--font-d);
+font-size: 1.4rem;
+font-weight: 800;
+}
+
+.stat-label {
+font-size: .78rem;
+font-weight: 600;
+line-height: 1.2;
+text-transform: uppercase;
+letter-spacing: .5px;
+opacity: .8;
+}
+
+/* ─── QUICK FILTER PILLS ────────────────── */
+.quick-filters {
+padding: 24px 32px 0;
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+align-items: center;
+}
+
+.qf-label {
+font-size: .8rem;
+font-weight: 600;
+color: var(--muted);
+text-transform: uppercase;
+letter-spacing: .5px;
+margin-right: 4px;
+}
+
+.pill {
+padding: 7px 16px;
+border-radius: 50px;
+border: 1.5px solid var(--border);
+background: var(--cream);
+font-size: .82rem;
+font-weight: 500;
+color: var(--green);
+cursor: pointer;
+transition: all .18s;
+white-space: nowrap;
+font-family: var(--font-b);
+}
+
+.pill:hover { border-color: var(--green); background: var(--green); color: #fff; }
+.pill.active { background: var(--green); color: #fff; border-color: var(--green); }
+.pill.lime-pill { border-color: var(--lime); background: var(--lime); color: var(--green); font-weight: 700; }
+.pill.lime-pill:hover { background: #a8d038; border-color: #a8d038; }
+
+/* ─── MAIN LAYOUT ─────────────────────── */
+.main-layout {
+display: grid;
+grid-template-columns: 280px 1fr;
+gap: 0;
+max-width: 1400px;
+margin: 0 auto;
+padding: 28px 32px 60px;
+align-items: start;
+}
+
+/* ─── SIDEBAR ─────────────────────────── */
+.sidebar {
+position: sticky;
+top: 76px;
+background: var(--card-bg);
+border-radius: var(--r);
+border: 1.5px solid var(--border);
+padding: 24px;
+margin-right: 28px;
+box-shadow: var(--shadow);
+max-height: calc(100vh - 100px);
+overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.sidebar-section { margin-bottom: 28px; }
+.sidebar-section:last-child { margin-bottom: 0; }
+
+.sidebar-title {
+font-family: var(--font-d);
+font-size: .8rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--muted);
+margin-bottom: 14px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.filter-group {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.filter-check {
+display: flex;
+align-items: center;
+gap: 10px;
+cursor: pointer;
+font-size: .88rem;
+color: var(--green);
+font-weight: 500;
+padding: 4px 0;
+transition: color .15s;
+}
+
+.filter-check:hover { color: var(--terra); }
+
+.filter-check input[type="checkbox"] {
+width: 16px;
+height: 16px;
+accent-color: var(--green);
+cursor: pointer;
+flex-shrink: 0;
+}
+
+/* ─── RANGE SLIDER ────────────────────── */
+.range-wrap { padding: 4px 0; }
+
+.range-labels {
+display: flex;
+justify-content: space-between;
+font-size: .78rem;
+color: var(--muted);
+margin-bottom: 8px;
+}
+
+.range-val {
+font-family: var(--font-d);
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--green);
+text-align: center;
+margin-bottom: 6px;
+}
+
+input[type="range"] {
+width: 100%;
+accent-color: var(--green);
+cursor: pointer;
+}
+
+/* ─── EQUIPMENT BADGES ────────────────── */
+.equip-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+
+.equip-badge {
+padding: 8px 10px;
+border-radius: 8px;
+border: 1.5px solid var(--border);
+font-size: .78rem;
+font-weight: 600;
+text-align: center;
+cursor: pointer;
+transition: all .18s;
+color: var(--green);
+background: var(--oat);
+line-height: 1.3;
+}
+
+.equip-badge:hover { border-color: var(--green); background: var(--green); color: #fff; }
+.equip-badge.active { background: var(--green); color: #fff; border-color: var(--green); }
+
+.equip-icon { font-size: 1.2rem; display: block; margin-bottom: 2px; }
+
+/* ─── NUTRITION FOCUS ─────────────────── */
+.nutri-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.nutri-pill {
+padding: 5px 12px;
+border-radius: 50px;
+font-size: .78rem;
+font-weight: 600;
+border: 1.5px solid var(--border);
+cursor: pointer;
+transition: all .18s;
+color: var(--green);
+background: transparent;
+font-family: var(--font-b);
+}
+
+.nutri-pill.active { background: var(--terra); color: #fff; border-color: var(--terra); }
+.nutri-pill:hover:not(.active) { border-color: var(--terra); color: var(--terra); }
+
+/* ─── CLEAR FILTERS BTN ─────────────── */
+.clear-btn {
+width: 100%;
+padding: 10px;
+border: 1.5px solid var(--border);
+border-radius: 8px;
+background: transparent;
+color: var(--muted);
+font-size: .82rem;
+font-weight: 600;
+cursor: pointer;
+transition: all .18s;
+font-family: var(--font-b);
+}
+
+.clear-btn:hover { border-color: var(--terra); color: var(--terra); }
+
+/* ─── RECIPE GRID ─────────────────────── */
+.recipes-area { min-width: 0; }
+
+.results-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 20px;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.results-count {
+font-family: var(--font-d);
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--green);
+}
+
+.results-count span { color: var(--muted); font-weight: 400; font-size: .9rem; }
+
+.sort-select {
+padding: 8px 14px;
+border-radius: 8px;
+border: 1.5px solid var(--border);
+background: var(--cream);
+font-family: var(--font-b);
+font-size: .84rem;
+color: var(--green);
+cursor: pointer;
+outline: none;
+}
+
+.recipe-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+gap: 20px;
+}
+
+/* ─── RECIPE CARD ─────────────────────── */
+.recipe-card {
+background: var(--card-bg);
+border-radius: var(--r);
+border: 1.5px solid var(--border);
+overflow: hidden;
+box-shadow: var(--shadow);
+transition: transform .22s, box-shadow .22s;
+cursor: pointer;
+position: relative;
+}
+
+.recipe-card:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 32px rgba(27,58,45,.14);
+}
+
+.card-img {
+height: 180px;
+overflow: hidden;
+position: relative;
+background: linear-gradient(135deg, #e8f5e0 0%, #f0e8d8 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 4rem;
+}
+
+.card-img-overlay {
+position: absolute;
+top: 10px;
+left: 10px;
+display: flex;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.badge {
+padding: 3px 9px;
+border-radius: 50px;
+font-size: .7rem;
+font-weight: 700;
+letter-spacing: .3px;
+}
+
+.badge-green { background: var(--green); color: #fff; }
+.badge-lime { background: var(--lime); color: var(--green); }
+.badge-terra { background: var(--terra); color: #fff; }
+.badge-purple { background: #7B5EA7; color: #fff; }
+
+.card-fav {
+position: absolute;
+top: 10px;
+right: 10px;
+background: rgba(255,255,255,.9);
+border: none;
+border-radius: 50%;
+width: 34px;
+height: 34px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 1rem;
+transition: transform .18s;
+box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+
+.card-fav:hover { transform: scale(1.15); }
+
+.card-body { padding: 16px; }
+
+.card-title {
+font-family: var(--font-d);
+font-size: 1rem;
+font-weight: 700;
+margin-bottom: 6px;
+color: var(--green);
+line-height: 1.3;
+}
+
+.card-desc {
+font-size: .8rem;
+color: var(--muted);
+line-height: 1.5;
+margin-bottom: 12px;
+display: -webkit-box;
+-webkit-line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* ─── DORM DIFFICULTY METER (SIGNATURE) ─ */
+.dorm-meter {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-bottom: 12px;
+}
+
+.meter-label {
+font-size: .7rem;
+font-weight: 600;
+color: var(--muted);
+text-transform: uppercase;
+letter-spacing: .4px;
+white-space: nowrap;
+}
+
+.burner-icons {
+display: flex;
+gap: 3px;
+}
+
+.burner {
+font-size: .85rem;
+opacity: .25;
+transition: opacity .2s;
+}
+
+.burner.on { opacity: 1; }
+
+.card-meta {
+display: flex;
+gap: 12px;
+font-size: .78rem;
+color: var(--muted);
+font-weight: 500;
+}
+
+.card-meta-item {
+display: flex;
+align-items: center;
+gap: 4px;
+}
+
+/* ─── NUTRITION BAR ──────────────────── */
+.nutri-bar {
+display: flex;
+gap: 2px;
+margin: 10px 0 4px;
+border-radius: 4px;
+overflow: hidden;
+height: 5px;
+}
+
+.nb-protein { background: #4A90D9; flex: var(--p); }
+.nb-carbs { background: #F5A623; flex: var(--c); }
+.nb-fat { background: #E05A5A; flex: var(--f); }
+
+.nutri-legend {
+display: flex;
+gap: 10px;
+font-size: .68rem;
+color: var(--muted);
+}
+
+.nl-dot {
+width: 7px; height: 7px;
+border-radius: 50%;
+display: inline-block;
+margin-right: 3px;
+}
+
+/* ─── AI CHAT BUTTON ─────────────────── */
+.ai-fab {
+position: fixed;
+bottom: 28px;
+right: 28px;
+background: var(--green);
+color: #fff;
+border: none;
+border-radius: 50px;
+padding: 14px 22px;
+font-family: var(--font-d);
+font-weight: 700;
+font-size: .9rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 10px;
+box-shadow: 0 6px 32px rgba(27,58,45,.35);
+z-index: 200;
+transition: transform .2s, box-shadow .2s;
+}
+
+.ai-fab:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(27,58,45,.4); }
+
+.ai-fab-dot {
+width: 8px; height: 8px;
+border-radius: 50%;
+background: var(--lime);
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { transform: scale(1); opacity: 1; }
+50% { transform: scale(1.4); opacity: .7; }
+}
+
+/* ─── AI MODAL ───────────────────────── */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,.5);
+z-index: 300;
+display: none;
+align-items: flex-end;
+justify-content: center;
+backdrop-filter: blur(4px);
+}
+
+.modal-overlay.open { display: flex; }
+
+.ai-modal {
+background: var(--card-bg);
+border-radius: 20px 20px 0 0;
+width: 100%;
+max-width: 680px;
+height: 70vh;
+display: flex;
+flex-direction: column;
+overflow: hidden;
+box-shadow: 0 -8px 48px rgba(0,0,0,.2);
+}
+
+.modal-header {
+background: var(--green);
+padding: 18px 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-shrink: 0;
+}
+
+.modal-header-left {
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.chef-avatar {
+width: 38px;
+height: 38px;
+border-radius: 50%;
+background: var(--lime);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.2rem;
+}
+
+.modal-header h3 {
+font-family: var(--font-d);
+font-size: 1rem;
+font-weight: 700;
+color: #fff;
+}
+
+.modal-header p {
+font-size: .75rem;
+color: rgba(255,255,255,.65);
+}
+
+.modal-close {
+background: rgba(255,255,255,.15);
+border: none;
+color: #fff;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+cursor: pointer;
+font-size: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background .18s;
+}
+
+.modal-close:hover { background: rgba(255,255,255,.3); }
+
+.chat-messages {
+flex: 1;
+overflow-y: auto;
+padding: 20px 24px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.msg {
+max-width: 80%;
+padding: 12px 16px;
+border-radius: 16px;
+font-size: .88rem;
+line-height: 1.55;
+}
+
+.msg.ai {
+background: var(--oat);
+color: var(--green);
+border-radius: 4px 16px 16px 16px;
+align-self: flex-start;
+}
+
+.msg.user {
+background: var(--green);
+color: #fff;
+border-radius: 16px 4px 16px 16px;
+align-self: flex-end;
+}
+
+.msg.loading { padding: 14px 18px; }
+
+.typing-dots {
+display: flex;
+gap: 5px;
+align-items: center;
+}
+
+.typing-dots span {
+width: 7px; height: 7px;
+border-radius: 50%;
+background: var(--muted);
+animation: bounce .9s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: .15s; }
+.typing-dots span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce {
+0%, 60%, 100% { transform: translateY(0); }
+30% { transform: translateY(-6px); }
+}
+
+.chat-suggestions {
+padding: 8px 24px 12px;
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+flex-shrink: 0;
+}
+
+.suggest-chip {
+padding: 6px 14px;
+border-radius: 50px;
+border: 1.5px solid var(--border);
+font-size: .78rem;
+font-weight: 500;
+color: var(--green);
+cursor: pointer;
+background: var(--oat);
+transition: all .18s;
+font-family: var(--font-b);
+}
+
+.suggest-chip:hover { border-color: var(--green); background: var(--green); color: #fff; }
+
+.chat-input-row {
+padding: 12px 24px 20px;
+display: flex;
+gap: 10px;
+border-top: 1px solid var(--border);
+flex-shrink: 0;
+}
+
+.chat-input {
+flex: 1;
+padding: 12px 16px;
+border-radius: 50px;
+border: 1.5px solid var(--border);
+outline: none;
+font-size: .88rem;
+font-family: var(--font-b);
+color: var(--green);
+background: var(--oat);
+transition: border-color .18s;
+}
+
+.chat-input:focus { border-color: var(--green); }
+
+.chat-send {
+background: var(--green);
+border: none;
+color: #fff;
+border-radius: 50%;
+width: 44px;
+height: 44px;
+cursor: pointer;
+font-size: 1.1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background .18s;
+flex-shrink: 0;
+}
+
+.chat-send:hover { background: #254f3e; }
+.chat-send:disabled { background: var(--border); cursor: not-allowed; }
+
+/* ─── RECIPE DETAIL MODAL ─────────────── */
+.recipe-modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,.55);
+z-index: 250;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+backdrop-filter: blur(4px);
+}
+
+.recipe-modal-overlay.open { display: flex; }
+
+.recipe-modal {
+background: var(--card-bg);
+border-radius: 20px;
+max-width: 700px;
+width: 100%;
+max-height: 88vh;
+overflow-y: auto;
+box-shadow: 0 24px 80px rgba(0,0,0,.3);
+}
+
+.recipe-modal::-webkit-scrollbar { width: 4px; }
+.recipe-modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+.rmodal-hero {
+background: linear-gradient(135deg, #1B3A2D 0%, #2d5c44 100%);
+padding: 36px 32px;
+position: relative;
+display: flex;
+align-items: center;
+gap: 24px;
+}
+
+.rmodal-emoji { font-size: 4rem; }
+
+.rmodal-info h2 {
+font-family: var(--font-d);
+font-size: 1.6rem;
+font-weight: 800;
+color: #fff;
+margin-bottom: 8px;
+line-height: 1.2;
+}
+
+.rmodal-info p { color: rgba(255,255,255,.7); font-size: .9rem; line-height: 1.5; }
+
+.rmodal-close {
+position: absolute;
+top: 16px;
+right: 16px;
+background: rgba(255,255,255,.15);
+border: none;
+color: #fff;
+width: 36px; height: 36px;
+border-radius: 50%;
+cursor: pointer;
+font-size: 1.1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background .18s;
+}
+
+.rmodal-close:hover { background: rgba(255,255,255,.3); }
+
+.rmodal-body { padding: 28px 32px; }
+
+.rmodal-stats {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 12px;
+margin-bottom: 28px;
+}
+
+.rstat {
+text-align: center;
+padding: 14px 8px;
+background: var(--oat);
+border-radius: 10px;
+}
+
+.rstat-val {
+font-family: var(--font-d);
+font-size: 1.3rem;
+font-weight: 800;
+color: var(--green);
+display: block;
+}
+
+.rstat-label {
+font-size: .7rem;
+color: var(--muted);
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: .4px;
+}
+
+.rmodal-section-title {
+font-family: var(--font-d);
+font-size: .85rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--muted);
+margin-bottom: 14px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.ingredient-list {
+list-style: none;
+margin-bottom: 28px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+
+.ingredient-list li {
+font-size: .88rem;
+color: var(--green);
+display: flex;
+align-items: flex-start;
+gap: 8px;
+padding: 8px 10px;
+background: var(--oat);
+border-radius: 8px;
+}
+
+.ing-check {
+width: 16px; height: 16px;
+accent-color: var(--green);
+cursor: pointer;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+.steps-list {
+list-style: none;
+margin-bottom: 24px;
+display: flex;
+flex-direction: column;
+gap: 14px;
+}
+
+.step-item {
+display: flex;
+gap: 14px;
+align-items: flex-start;
+}
+
+.step-num {
+width: 28px; height: 28px;
+background: var(--green);
+color: var(--lime);
+border-radius: 50%;
+font-family: var(--font-d);
+font-weight: 800;
+font-size: .8rem;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.step-text {
+font-size: .88rem;
+color: var(--green);
+line-height: 1.6;
+padding-top: 4px;
+}
+
+.tip-box {
+background: linear-gradient(135deg, rgba(184,224,74,.15) 0%, rgba(184,224,74,.05) 100%);
+border: 1.5px solid rgba(184,224,74,.4);
+border-radius: 10px;
+padding: 16px;
+margin-top: 20px;
+}
+
+.tip-box-title {
+font-family: var(--font-d);
+font-weight: 700;
+font-size: .82rem;
+color: var(--green);
+margin-bottom: 6px;
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.tip-box p { font-size: .84rem; color: var(--muted); line-height: 1.55; }
+
+/* ─── LOADING STATE ──────────────────── */
+.skeleton {
+background: linear-gradient(90deg, var(--border) 25%, #e8e2d8 50%, var(--border) 75%);
+background-size: 200% 100%;
+animation: shimmer 1.4s infinite;
+border-radius: 8px;
+}
+
+@keyframes shimmer {
+0% { background-position: 200% 0; }
+100% { background-position: -200% 0; }
+}
+
+/* ─── EMPTY STATE ────────────────────── */
+.empty-state {
+text-align: center;
+padding: 60px 20px;
+color: var(--muted);
+}
+
+.empty-state-icon { font-size: 3.5rem; margin-bottom: 16px; }
+
+.empty-state h3 {
+font-family: var(--font-d);
+font-size: 1.2rem;
+font-weight: 700;
+color: var(--green);
+margin-bottom: 8px;
+}
+
+.empty-state p { font-size: .88rem; line-height: 1.6; }
+
+/* ─── FOOTER ─────────────────────────── */
+footer {
+background: var(--green);
+color: rgba(255,255,255,.6);
+text-align: center;
+padding: 28px;
+font-size: .8rem;
+line-height: 1.7;
+}
+
+footer strong { color: var(--lime); }
+
+/* ─── RESPONSIVE ─────────────────────── */
+@media (max-width: 860px) {
+.main-layout {
+grid-template-columns: 1fr;
+padding: 20px;
+}
+
+.sidebar {
+position: static;
+margin-right: 0;
+margin-bottom: 20px;
+max-height: none;
+}
+
+.hero { padding: 48px 20px 56px; }
+
+.stats-bar { gap: 24px; padding: 14px 20px; }
+
+.rmodal-stats { grid-template-columns: repeat(2, 1fr); }
+
+.ingredient-list { grid-template-columns: 1fr; }
+
+.nav-links { display: none; }
+
+.rmodal-hero { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">🥦 Dorm<span>Eats</span></div>
+<ul class="nav-links">
+<li><a href="#recipes">Recipes</a></li>
+<li><a href="#" onclick="openAI()">Ask Chef AI</a></li>
+<li><a href="#" class="nav-cta">Save Recipes</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<p class="hero-eyebrow">🎓 Built for College Students</p>
+<h1>Real food.<br><em>Real dorm.</em> Real simple.</h1>
+<p>No full kitchen? No problem. Find recipes designed for your microwave, hot plate, and $15 grocery budget.</p>
+<div class="hero-search">
+<input type="text" id="heroSearch" placeholder="Try: 5-ingredient pasta, high protein, under 10 min…" autocomplete="off">
+<button onclick="doHeroSearch()">Find Recipes →</button>
+</div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+<div class="stat">
+<div>
+<div class="stat-num">120+</div>
+<div class="stat-label">Dorm-tested<br>Recipes</div>
+</div>
+</div>
+<div class="stat">
+<div>
+<div class="stat-num">$3</div>
+<div class="stat-label">Avg. cost<br>per serving</div>
+</div>
+</div>
+<div class="stat">
+<div>
+<div class="stat-num">12 min</div>
+<div class="stat-label">Avg. prep<br>time</div>
+</div>
+</div>
+<div class="stat">
+<div>
+<div class="stat-num">5★</div>
+<div class="stat-label">Student<br>rated</div>
+</div>
+</div>
+</div>
+
+<!-- QUICK FILTERS -->
+<div class="quick-filters">
+<span class="qf-label">Quick pick:</span>
+<button class="pill lime-pill" onclick="quickFilter('microwave')">🔥 Microwave Only</button>
+<button class="pill" onclick="quickFilter('under15')">⚡ Under 15 Min</button>
+<button class="pill" onclick="quickFilter('highprotein')">💪 High Protein</button>
+<button class="pill" onclick="quickFilter('budget')">💰 Under $5</button>
+<button class="pill" onclick="quickFilter('nocock')">🥶 No-Cook</button>
+<button class="pill" onclick="quickFilter('vegetarian')">🌿 Vegetarian</button>
+<button class="pill" onclick="quickFilter('5ingr')">✋ 5 Ingredients</button>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="sidebar-section">
+<div class="sidebar-title">⏱️ Time Available</div>
+<div class="range-wrap">
+<div class="range-val" id="timeVal">30 min</div>
+<input type="range" id="timeRange" min="5" max="60" value="30" step="5"
+oninput="document.getElementById('timeVal').textContent = this.value + ' min'; applyFilters()">
+<div class="range-labels"><span>5 min</span><span>60 min</span></div>
+</div>
+</div>
+
+<div class="sidebar-section">
+<div class="sidebar-title">💵 Budget per Serving</div>
+<div class="range-wrap">
+<div class="range-val" id="budgetVal">$8</div>
+<input type="range" id="budgetRange" min="1" max="20" value="8" step="1"
+oninput="document.getElementById('budgetVal').textContent = '$' + this.value; applyFilters()">
+<div class="range-labels"><span>$1</span><span>$20</span></div>
+</div>
+</div>
+
+<div class="sidebar-section">
+<div class="sidebar-title">🍳 Equipment I Have</div>
+<div class="equip-grid" id="equipGrid">
+<button class="equip-badge" onclick="toggleEquip(this, 'microwave')"><span class="equip-icon">📦</span>Microwave</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'hotplate')"><span class="equip-icon">🔥</span>Hot Plate</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'minifridge')"><span class="equip-icon">❄️</span>Mini Fridge</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'kettle')"><span class="equip-icon">♨️</span>Kettle</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'toaster')"><span class="equip-icon">🍞</span>Toaster</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'blender')"><span class="equip-icon">🥤</span>Blender</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'ricecooker')"><span class="equip-icon">🍚</span>Rice Cooker</button>
+<button class="equip-badge" onclick="toggleEquip(this, 'fullkitchen')"><span class="equip-icon">🏠</span>Full Kitchen</button>
+</div>
+</div>
+
+<div class="sidebar-section">
+<div class="sidebar-title">🥗 Diet / Preference</div>
+<div class="filter-group">
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="vegetarian"> Vegetarian</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="vegan"> Vegan</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="glutenfree"> Gluten-Free</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="dairyfree"> Dairy-Free</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="halal"> Halal</label>
+</div>
+</div>
+
+<div class="sidebar-section">
+<div class="sidebar-title">⚡ Nutrition Goal</div>
+<div class="nutri-pills">
+<button class="nutri-pill" onclick="toggleNutri(this, 'highprotein')">High Protein</button>
+<button class="nutri-pill" onclick="toggleNutri(this, 'lowcal')">Low Cal</button>
+<button class="nutri-pill" onclick="toggleNutri(this, 'energy')">Energy Boost</button>
+<button class="nutri-pill" onclick="toggleNutri(this, 'fiber')">High Fiber</button>
+<button class="nutri-pill" onclick="toggleNutri(this, 'brainpower')">Brain Power</button>
+<button class="nutri-pill" onclick="toggleNutri(this, 'bulking')">Bulking</button>
+</div>
+</div>
+
+<div class="sidebar-section">
+<div class="sidebar-title">🌍 Cuisine</div>
+<div class="filter-group">
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="american"> American</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="mexican"> Mexican</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="asian"> Asian</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="mediterranean"> Mediterranean</label>
+<label class="filter-check"><input type="checkbox" onchange="applyFilters()" data-filter="italian"> Italian</label>
+</div>
+</div>
+
+<button class="clear-btn" onclick="clearAllFilters()">✕ Clear All Filters</button>
+</aside>
+
+<!-- RECIPES AREA -->
+<section class="recipes-area" id="recipes">
+<div class="results-header">
+<div class="results-count" id="resultsCount">Loading recipes…</div>
+<select class="sort-select" id="sortSelect" onchange="applyFilters()">
+<option value="default">Sort: Best Match</option>
+<option value="time">Quickest First</option>
+<option value="cost">Cheapest First</option>
+<option value="calories">Fewest Calories</option>
+<option value="protein">Most Protein</option>
+</select>
+</div>
+<div class="recipe-grid" id="recipeGrid">
+<!-- Cards injected by JS -->
+</div>
+</section>
+</div>
+
+<!-- AI CHAT FAB -->
+<button class="ai-fab" onclick="openAI()">
+<div class="ai-fab-dot"></div>
+Ask Chef AI
+</button>
+
+<!-- AI MODAL -->
+<div class="modal-overlay" id="aiModal" onclick="closeOnOverlay(event, 'aiModal')">
+<div class="ai-modal">
+<div class="modal-header">
+<div class="modal-header-left">
+<div class="chef-avatar">👨‍🍳</div>
+<div>
+<h3>Chef AI</h3>
+<p>Your personal dorm-room culinary advisor</p>
+</div>
+</div>
+<button class="modal-close" onclick="closeModal('aiModal')">✕</button>
+</div>
+<div class="chat-messages" id="chatMessages">
+<div class="msg ai">Hey! 👋 I'm Chef AI — your personal dorm-room cooking coach. Tell me what ingredients you have, your equipment, budget, or any cravings, and I'll help you make something delicious. What are we working with today?</div>
+</div>
+<div class="chat-suggestions" id="chatSuggestions">
+<button class="suggest-chip" onclick="sendSuggestion(this)">I only have a microwave 🔥</button>
+<button class="suggest-chip" onclick="sendSuggestion(this)">High protein, $5 budget 💪</button>
+<button class="suggest-chip" onclick="sendSuggestion(this)">I have eggs, bread & cheese</button>
+<button class="suggest-chip" onclick="sendSuggestion(this)">Quick meal before class ⏱️</button>
+</div>
+<div class="chat-input-row">
+<input class="chat-input" id="chatInput" placeholder="Ask about recipes, ingredients, nutrition…"
+onkeypress="if(event.key==='Enter') sendChat()">
+<button class="chat-send" id="chatSendBtn" onclick="sendChat()">➤</button>
+</div>
+</div>
+</div>
+
+<!-- RECIPE DETAIL MODAL -->
+<div class="recipe-modal-overlay" id="recipeModal" onclick="closeOnOverlay(event, 'recipeModal')">
+<div class="recipe-modal">
+<div class="rmodal-hero">
+<div class="rmodal-emoji" id="rmodalEmoji">🍳</div>
+<div class="rmodal-info">
+<h2 id="rmodalTitle">Recipe Title</h2>
+<p id="rmodalDesc">Description</p>
+</div>
+<button class="rmodal-close" onclick="closeModal('recipeModal')">✕</button>
+</div>
+<div class="rmodal-body">
+<div class="rmodal-stats" id="rmodalStats"></div>
+<div class="rmodal-section-title">🛒 Ingredients</div>
+<ul class="ingredient-list" id="rmodalIngredients"></ul>
+<div class="rmodal-section-title">📋 Instructions</div>
+<ol class="steps-list" id="rmodalSteps"></ol>
+<div class="tip-box" id="rmodalTip"></div>
+</div>
+</div>
+</div>
+
+<footer>
+<strong>DormEats</strong> — Built for students, by someone who lived on ramen and learned better.<br>
+All recipes dorm-tested. Nutrition info approximate. Cook smart, eat well. 🥦
+</footer>
+
+<script>
+// ─── RECIPE DATA ─────────────────────────────────────────────────────────────
+const RECIPES = [
+{
+id: 1,
+emoji: "🍳",
+title: "Mug Scrambled Eggs",
+desc: "Fluffy, protein-packed eggs ready in 2 minutes. Add cheese or hot sauce for a full breakfast.",
+tags: ["highprotein", "microwave", "under15", "vegetarian", "american", "budget", "nocock", "5ingr"],
+equipment: ["microwave"],
+time: 3,
+cost: 1.5,
+calories: 180,
+protein: 14,
+carbs: 2,
+fat: 13,
+servings: 1,
+difficulty: 1,
+nutrition: ["highprotein", "energy"],
+ingredients: ["2 large eggs", "2 tbsp milk", "Pinch of salt & pepper", "1 tbsp shredded cheddar (optional)", "Hot sauce to taste"],
+steps: [
+"Crack 2 eggs into a large microwave-safe mug. Add milk, salt, and pepper.",
+"Whisk vigorously with a fork for 20 seconds until fully combined.",
+"Microwave on HIGH for 45 seconds. Stir the edges toward the center.",
+"Microwave another 30–45 seconds until just barely set (they'll finish cooking from residual heat).",
+"Top with cheese. Let sit 1 minute. Serve directly from the mug."
+],
+tip: "🔑 Chef's Secret: Pull them out when they look slightly underdone — they keep cooking. Overcooked mug eggs are rubbery; just-right ones are creamy and fluffy."
+},
+{
+id: 2,
+emoji: "🍜",
+title: "Elevated Instant Ramen",
+desc: "Transform $0.25 ramen into a legit meal with an egg, soy sauce, and whatever's around.",
+tags: ["budget", "under15", "highprotein", "asian", "hotplate", "5ingr"],
+equipment: ["hotplate", "kettle"],
+time: 10,
+cost: 2,
+calories: 380,
+protein: 18,
+carbs: 52,
+fat: 11,
+servings: 1,
+difficulty: 2,
+nutrition: ["energy", "bulking"],
+ingredients: ["1 pack instant ramen (any flavor)", "1 egg", "1 tsp soy sauce", "1 tsp sesame oil (if available)", "2 green onion stalks", "Sriracha to taste"],
+steps: [
+"Cook ramen noodles according to package — use only HALF the flavor packet to control sodium.",
+"While noodles boil, crack egg into a small bowl and beat with a fork.",
+"When noodles are done, stir constantly and slowly pour beaten egg in a thin stream — it'll cook into silky ribbons.",
+"Add soy sauce, sesame oil, and remaining half of flavor packet.",
+"Top with sliced green onions and sriracha. Serve immediately."
+],
+tip: "🔑 The egg-drop technique is the single upgrade that makes ramen feel restaurant-quality. Use chopsticks or a fork to stir in a slow circle as you pour."
+},
+{
+id: 3,
+emoji: "🫙",
+title: "Overnight Oats",
+desc: "Prep in 3 minutes before bed, wake up to a creamy, nutrient-dense breakfast. Zero cooking.",
+tags: ["nocock", "vegetarian", "budget", "fiber", "5ingr", "highprotein", "american"],
+equipment: ["minifridge"],
+time: 5,
+cost: 1.8,
+calories: 320,
+protein: 12,
+carbs: 54,
+fat: 6,
+servings: 1,
+difficulty: 1,
+nutrition: ["fiber", "energy", "brainpower"],
+ingredients: ["½ cup rolled oats", "½ cup milk (or oat milk)", "¼ cup Greek yogurt", "1 tbsp chia seeds", "1 tbsp honey or maple syrup", "Banana slices or berries for topping"],
+steps: [
+"Add oats, milk, yogurt, chia seeds, and sweetener to a mason jar or any container with a lid.",
+"Stir everything together until well combined.",
+"Seal the container and refrigerate overnight (at least 6 hours).",
+"In the morning, give it a stir. It should be thick and creamy.",
+"Top with fruit, a sprinkle of granola, or more honey. Eat cold — it's perfect."
+],
+tip: "🔑 Make 3–4 jars on Sunday night and you have weekday breakfast handled. Swap in peanut butter + banana or cocoa powder + berries for different flavors."
+},
+{
+id: 4,
+emoji: "🌯",
+title: "Protein Hummus Wrap",
+desc: "A no-cook Mediterranean wrap that's filling, balanced, and assembles in 5 minutes flat.",
+tags: ["nocock", "vegetarian", "highprotein", "mediterranean", "budget", "5ingr", "under15"],
+equipment: [],
+time: 5,
+cost: 3.5,
+calories: 420,
+protein: 16,
+carbs: 48,
+fat: 14,
+servings: 1,
+difficulty: 1,
+nutrition: ["highprotein", "fiber", "brainpower"],
+ingredients: ["1 large flour tortilla or flatbread", "3 tbsp hummus", "½ cup canned chickpeas (drained & rinsed)", "¼ cucumber, sliced", "Handful of baby spinach", "2 tbsp feta cheese (optional)", "Squeeze of lemon juice"],
+steps: [
+"Lay your tortilla flat on a clean surface (or on your laptop bag — we don't judge).",
+"Spread hummus generously across the center, leaving 1 inch on each side.",
+"Scatter chickpeas over the hummus and press them in lightly so they don't roll out.",
+"Layer on spinach, cucumber slices, and feta. Squeeze a little lemon over everything.",
+"Fold in the sides, then roll firmly from the bottom up. Slice in half diagonally."
+],
+tip: "🔑 Press the chickpeas into the hummus so they stick — this is why restaurant wraps hold together. The hummus acts as edible glue."
+},
+{
+id: 5,
+emoji: "🍚",
+title: "Microwave Fried Rice",
+desc: "Leftover rice becomes a full meal in 6 minutes with this microwave technique.",
+tags: ["microwave", "under15", "budget", "asian", "5ingr", "vegetarian"],
+equipment: ["microwave"],
+time: 8,
+cost: 2.5,
+calories: 340,
+protein: 11,
+carbs: 58,
+fat: 7,
+servings: 1,
+difficulty: 2,
+nutrition: ["energy", "bulking"],
+ingredients: ["1 cup cooked rice (day-old works best)", "1 egg", "1 tbsp soy sauce", "1 tsp sesame oil", "½ cup frozen peas & carrots (microwaveable bag)", "½ tsp garlic powder"],
+steps: [
+"Microwave frozen vegetables for 2 minutes per package instructions. Set aside.",
+"In a large microwave-safe bowl, add rice and break up any clumps with a fork.",
+"Push rice to the sides to create a well in the center. Crack egg into the well.",
+"Beat the egg with a fork, then microwave the whole bowl for 90 seconds.",
+"Stir everything together — the egg will coat the rice. Add soy sauce, sesame oil, garlic powder, and vegetables.",
+"Microwave another 60 seconds. Stir again and taste for seasoning."
+],
+tip: "🔑 Day-old or leftover rice is essential — freshly cooked rice is too moist and turns mushy. Plan ahead by cooking extra at dinner."
+},
+{
+id: 6,
+emoji: "🥜",
+title: "PB Banana Power Smoothie",
+desc: "A thick, calorie-dense smoothie that actually keeps you full through a lecture.",
+tags: ["nocock", "vegetarian", "highprotein", "budget", "5ingr", "under15", "american"],
+equipment: ["blender"],
+time: 3,
+cost: 2,
+calories: 410,
+protein: 20,
+carbs: 48,
+fat: 16,
+servings: 1,
+difficulty: 1,
+nutrition: ["highprotein", "energy", "bulking", "brainpower"],
+ingredients: ["1 banana (frozen = thicker!)", "1 cup milk or oat milk", "2 tbsp peanut butter", "1 scoop protein powder (optional)", "½ cup Greek yogurt", "Handful of ice"],
+steps: [
+"Peel and freeze bananas in advance — this makes smoothies naturally thick without ice cream.",
+"Add all ingredients to the blender in order: liquid first (milk), then soft items (yogurt, PB), then frozen banana and ice.",
+"Blend on HIGH for 45 seconds until completely smooth.",
+"Pour into a travel cup and drink on the way to class."
+],
+tip: "🔑 Always add liquid first when blending — it protects the motor and ensures a smooth result. Frozen banana is the secret to creamy smoothies without adding ice cream."
+},
+{
+id: 7,
+emoji: "🧆",
+title: "5-Min Tuna Salad",
+desc: "High protein, zero cooking. Great in a wrap, on crackers, or eaten straight from the bowl.",
+tags: ["nocock", "highprotein", "budget", "5ingr", "under15", "american"],
+equipment: [],
+time: 5,
+cost: 2.5,
+calories: 220,
+protein: 28,
+carbs: 6,
+fat: 9,
+servings: 1,
+difficulty: 1,
+nutrition: ["highprotein", "lowcal", "brainpower"],
+ingredients: ["1 can (5oz) tuna in water, drained", "1 tbsp mayo or Greek yogurt", "1 tsp mustard", "1 celery stalk or cucumber, diced", "Salt, pepper, lemon juice to taste", "Crackers or bread for serving"],
+steps: [
+"Drain the tuna very well — press it against the can lid to squeeze out all the water.",
+"In a bowl, combine tuna, mayo (or yogurt for a lighter version), and mustard.",
+"Add diced celery or cucumber for crunch. Season with salt, pepper, and a squeeze of lemon.",
+"Taste and adjust. Eat on crackers, toast, wrapped in a tortilla, or just with a spoon."
+],
+tip: "🔑 Greek yogurt instead of mayo saves 80+ calories and adds protein while keeping it creamy. You genuinely cannot tell the difference."
+},
+{
+id: 8,
+emoji: "🫕",
+title: "Rice Cooker Chili",
+desc: "Use your rice cooker as a slow cooker. Dump everything in, press cook, come back to chili.",
+tags: ["ricecooker", "highprotein", "budget", "american", "fiber", "vegetarian"],
+equipment: ["ricecooker"],
+time: 45,
+cost: 3,
+calories: 290,
+protein: 16,
+carbs: 42,
+fat: 5,
+servings: 2,
+difficulty: 2,
+nutrition: ["highprotein", "fiber", "energy"],
+ingredients: ["1 can kidney beans, drained", "1 can diced tomatoes", "½ can corn, drained", "1 tsp chili powder", "½ tsp cumin, ½ tsp garlic powder", "Salt to taste", "Shredded cheese & sour cream for topping"],
+steps: [
+"Open and drain the beans and corn. Pour all canned goods directly into the rice cooker.",
+"Add chili powder, cumin, garlic powder, and a big pinch of salt. Stir to combine.",
+"Close the lid and press the regular COOK cycle.",
+"Let it run one full cycle (about 30 min). Open, stir, and taste for seasoning.",
+"Press COOK again for another 10–15 minutes until thickened to your liking.",
+"Serve topped with cheese and a dollop of sour cream."
+],
+tip: "🔑 Your rice cooker is a secret weapon — it can make oatmeal, soups, stews, and even simple cakes. The keep-warm function works like a slow cooker."
+},
+{
+id: 9,
+emoji: "🥙",
+title: "Greek Yogurt Bowl",
+desc: "More protein than most gym shakes. Takes 90 seconds and tastes like a dessert.",
+tags: ["nocock", "vegetarian", "highprotein", "budget", "5ingr", "under15", "mediterranean"],
+equipment: [],
+time: 2,
+cost: 2.5,
+calories: 260,
+protein: 22,
+carbs: 32,
+fat: 4,
+servings: 1,
+difficulty: 1,
+nutrition: ["highprotein", "lowcal", "brainpower"],
+ingredients: ["1 cup plain Greek yogurt (full fat or 2%)", "1 tbsp honey", "¼ cup granola", "½ cup mixed berries (fresh or thawed frozen)", "1 tbsp almond butter or nut butter"],
+steps: [
+"Spoon Greek yogurt into a bowl and smooth it flat with the back of your spoon.",
+"Drizzle honey over the top in a spiral.",
+"Add granola on one half for crunch, berries on the other.",
+"Add a dollop of nut butter for healthy fats and extra staying power.",
+"Eat immediately (the granola gets soggy if it sits)."
+],
+tip: "🔑 Full-fat Greek yogurt has more protein than 0% fat and keeps you fuller longer. The fat content also helps you absorb fat-soluble vitamins from the berries."
+},
+{
+id: 10,
+emoji: "🍕",
+title: "Mug Mac & Cheese",
+desc: "Creamy stovetop-style mac and cheese made entirely in a mug. Better than the box.",
+tags: ["microwave", "vegetarian", "budget", "under15", "american", "5ingr"],
+equipment: ["microwave"],
+time: 10,
+cost: 1.5,
+calories: 380,
+protein: 14,
+carbs: 56,
+fat: 12,
+servings: 1,
+difficulty: 2,
+nutrition: ["energy", "bulking"],
+ingredients: ["⅓ cup dry elbow macaroni", "½ cup water", "¼ cup milk", "¼ cup shredded cheddar cheese", "Pinch of mustard powder & salt", "Pinch of paprika"],
+steps: [
+"Combine dry macaroni and water in a large microwave-safe mug (the pasta expands!).",
+"Microwave on HIGH for 2 minutes. Stir vigorously.",
+"Microwave again for 2 more minutes, stirring every 30 seconds.",
+"Check pasta — it should be tender. If not, add 2 tbsp more water and microwave in 30-second bursts.",
+"Drain excess water if any. Add milk, cheese, mustard powder, and salt.",
+"Stir aggressively until cheese melts completely and sauce is creamy. Top with paprika."
+],
+tip: "🔑 The key to creamy mug mac is adding the cheese AFTER draining and with the milk — this prevents it from getting grainy. Stir fast and hard."
+},
+{
+id: 11,
+emoji: "🥑",
+title: "Avocado Toast 3 Ways",
+desc: "The classic, elevated. Three variations so you don't get bored. Balanced macro perfection.",
+tags: ["nocock", "vegetarian", "budget", "under15", "5ingr", "highprotein", "american"],
+equipment: ["toaster"],
+time: 5,
+cost: 3,
+calories: 280,
+protein: 8,
+carbs: 28,
+fat: 16,
+servings: 1,
+difficulty: 1,
+nutrition: ["fiber", "brainpower", "energy"],
+ingredients: ["2 slices whole grain bread", "1 ripe avocado", "Flaky sea salt", "Red pepper flakes", "Lemon or lime juice", "Optional: egg, feta, or everything bagel seasoning"],
+steps: [
+"Toast the bread to your preferred level. While it toasts, halve the avocado and remove the pit.",
+"Scoop the avocado flesh into a bowl. Add a squeeze of lemon, salt, and pepper flakes.",
+"Mash with a fork — leave it chunky or smooth, your call.",
+"Spread generously over toast.",
+"VARIATION 1: Add a poached or fried egg on top for protein. VARIATION 2: Crumble feta and add cucumber slices. VARIATION 3: Everything bagel seasoning + a drizzle of hot honey."
+],
+tip: "🔑 A ripe avocado yields gently to pressure at the stem end. Buy firm ones and ripen them on your desk — a paper bag with a banana speeds this up."
+},
+{
+id: 12,
+emoji: "🫐",
+title: "Microwave Blueberry Oatmeal",
+desc: "Creamy, warm, antioxidant-rich oatmeal that destroys dining hall oatmeal in every way.",
+tags: ["microwave", "vegetarian", "vegan", "budget", "under15", "5ingr", "fiber", "american"],
+equipment: ["microwave"],
+time: 5,
+cost: 1.2,
+calories: 290,
+protein: 8,
+carbs: 52,
+fat: 5,
+servings: 1,
+difficulty: 1,
+nutrition: ["fiber", "energy", "brainpower"],
+ingredients: ["½ cup rolled oats", "1 cup water or milk", "½ cup blueberries (fresh or frozen)", "1 tbsp maple syrup or honey", "Pinch of salt", "Cinnamon to taste"],
+steps: [
+"Combine oats, liquid, and a pinch of salt in a large microwave-safe bowl (oats bubble up!).",
+"Microwave on HIGH for 2–2.5 minutes, stopping and stirring at the 1-minute mark.",
+"Stir in half the blueberries — they'll burst and create a purple swirl.",
+"Top with remaining fresh blueberries, maple syrup, and a generous shake of cinnamon.",
+"Let cool 1 minute before eating — it's very hot."
+],
+tip: "🔑 Adding salt to oatmeal isn't optional — it's what makes it taste like anything. Even a small pinch dramatically improves the flavor of the oats themselves."
+}
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let activeEquipment = new Set();
+let activeNutri = new Set();
+let activeQuickFilter = null;
+let favorites = new Set(JSON.parse(localStorage.getItem('dormEatsFavs') || '[]'));
+let chatHistory = [];
+let isAIChatting = false;
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+renderRecipes(RECIPES);
+document.getElementById('heroSearch').addEventListener('keypress', e => {
+if (e.key === 'Enter') doHeroSearch();
+});
+});
+
+// ─── RENDER RECIPES ───────────────────────────────────────────────────────────
+function renderRecipes(recipes) {
+const grid = document.getElementById('recipeGrid');
+const count = document.getElementById('resultsCount');
+
+count.innerHTML = `<b>${recipes.length}</b> <span>recipe${recipes.length !== 1 ? 's' : ''} found</span>`;
+
+if (recipes.length === 0) {
+grid.innerHTML = `
+<div class="empty-state" style="grid-column: 1/-1">
+<div class="empty-state-icon">🍳</div>
+<h3>No recipes match your filters</h3>
+<p>Try clearing some filters or ask Chef AI for ideas with what you have!</p>
+<button class="pill" style="margin-top:16px" onclick="clearAllFilters()">Clear Filters</button>
+</div>`;
+return;
+}
+
+grid.innerHTML = recipes.map(r => `
+<div class="recipe-card" onclick="openRecipe(${r.id})">
+<div class="card-img">
+<span style="font-size:4rem">${r.emoji}</span>
+<div class="card-img-overlay">
+${r.tags.includes('budget') ? '<span class="badge badge-lime">💰 Budget</span>' : ''}
+${r.tags.includes('highprotein') ? '<span class="badge badge-green">💪 Protein</span>' : ''}
+${r.tags.includes('nocock') ? '<span class="badge badge-purple">🥶 No Cook</span>' : ''}
+${r.tags.includes('vegetarian') ? '<span class="badge" style="background:#4CAF50;color:#fff">🌿</span>' : ''}
+</div>
+<button class="card-fav" onclick="toggleFav(event, ${r.id})" title="Save recipe">
+${favorites.has(r.id) ? '❤️' : '🤍'}
+</button>
+</div>
+<div class="card-body">
+<div class="card-title">${r.title}</div>
+<div class="card-desc">${r.desc}</div>
+<div class="dorm-meter">
+<span class="meter-label">Dorm Easy</span>
+<div class="burner-icons">
+${[1,2,3,4,5].map(i => `<span class="burner ${i <= (6-r.difficulty) ? 'on' : ''}">🔥</span>`).join('')}
+</div>
+</div>
+<div class="nutri-bar">
+<div class="nb-protein" style="--p:${r.protein}"></div>
+<div class="nb-carbs" style="--c:${r.carbs}"></div>
+<div class="nb-fat" style="--f:${r.fat}"></div>
+</div>
+<div class="nutri-legend">
+<span><span class="nl-dot" style="background:#4A90D9"></span>${r.protein}g protein</span>
+<span><span class="nl-dot" style="background:#F5A623"></span>${r.carbs}g carbs</span>
+<span><span class="nl-dot" style="background:#E05A5A"></span>${r.fat}g fat</span>
+</div>
+<div class="card-meta" style="margin-top:10px">
+<div class="card-meta-item">⏱️ ${r.time} min</div>
+<div class="card-meta-item">💵 $${r.cost.toFixed(2)}</div>
+<div class="card-meta-item">🔥 ${r.calories} cal</div>
+</div>
+</div>
+</div>
+`).join('');
+}
+
+// ─── FILTERS ──────────────────────────────────────────────────────────────────
+function applyFilters() {
+let filtered = [...RECIPES];
+const maxTime = parseInt(document.getElementById('timeRange').value);
+const maxBudget = parseFloat(document.getElementById('budgetRange').value);
+const sortBy = document.getElementById('sortSelect').value;
+
+// Time & budget
+filtered = filtered.filter(r => r.time <= maxTime && r.cost <= maxBudget);
+
+// Equipment
+if (activeEquipment.size > 0) {
+filtered = filtered.filter(r =>
+[...activeEquipment].some(eq => r.equipment.includes(eq) || r.tags.includes('nocock'))
+);
+}
+
+// Checkboxes
+document.querySelectorAll('[data-filter]').forEach(cb => {
+if (cb.checked) {
+filtered = filtered.filter(r => r.tags.includes(cb.dataset.filter));
+}
+});
+
+// Nutrition goals
+if (activeNutri.size > 0) {
+filtered = filtered.filter(r =>
+[...activeNutri].some(n => r.nutrition.includes(n))
+);
+}
+
+// Quick filter override
+if (activeQuickFilter) {
+filtered = filtered.filter(r => r.tags.includes(activeQuickFilter));
+}
+
+// Sort
+if (sortBy === 'time') filtered.sort((a, b) => a.time - b.time);
+else if (sortBy === 'cost') filtered.sort((a, b) => a.cost - b.cost);
+else if (sortBy === 'calories') filtered.sort((a, b) => a.calories - b.calories);
+else if (sortBy === 'protein') filtered.sort((a, b) => b.protein - a.protein);
+
+renderRecipes(filtered);
+}
+
+function quickFilter(tag) {
+if (activeQuickFilter === tag) {
+activeQuickFilter = null;
+document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+} else {
+activeQuickFilter = tag;
+document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+event.target.classList.add('active');
+}
+applyFilters();
+}
+
+function toggleEquip(el, key) {
+el.classList.toggle('active');
+if (activeEquipment.has(key)) activeEquipment.delete(key);
+else activeEquipment.add(key);
+applyFilters();
+}
+
+function toggleNutri(el, key) {
+el.classList.toggle('active');
+if (activeNutri.has(key)) activeNutri.delete(key);
+else activeNutri.add(key);
+applyFilters();
+}
+
+function doHeroSearch() {
+const query = document.getElementById('heroSearch').value.toLowerCase().trim();
+if (!query) { renderRecipes(RECIPES); return; }
+const results = RECIPES.filter(r =>
+r.title.toLowerCase().includes(query) ||
+r.desc.toLowerCase().includes(query) ||
+r.tags.some(t => t.includes(query)) ||
+r.ingredients.some(i => i.toLowerCase().includes(query))
+);
+renderRecipes(results);
+document.querySelector('.recipes-area').scrollIntoView({ behavior: 'smooth' });
+}
+
+function clearAllFilters() {
+document.getElementById('timeRange').value = 30;
+document.getElementById('timeVal').textContent = '30 min';
+document.getElementById('budgetRange').value = 8;
+document.getElementById('budgetVal').textContent = '$8';
+document.getElementById('heroSearch').value = '';
+document.querySelectorAll('[data-filter]').forEach(cb => cb.checked = false);
+document.querySelectorAll('.equip-badge').forEach(b => b.classList.remove('active'));
+document.querySelectorAll('.nutri-pill').forEach(p => p.classList.remove('active'));
+document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+activeEquipment.clear();
+activeNutri.clear();
+activeQuickFilter = null;
+document.getElementById('sortSelect').value = 'default';
+renderRecipes(RECIPES);
+}
+
+// ─── FAVORITES ────────────────────────────────────────────────────────────────
+function toggleFav(event, id) {
+event.stopPropagation();
+if (favorites.has(id)) favorites.delete(id);
+else favorites.add(id);
+localStorage.setItem('dormEatsFavs', JSON.stringify([...favorites]));
+event.target.textContent = favorites.has(id) ? '❤️' : '🤍';
+}
+
+// ─── RECIPE DETAIL MODAL ──────────────────────────────────────────────────────
+function openRecipe(id) {
+const r = RECIPES.find(x => x.id === id);
+if (!r) return;
+
+document.getElementById('rmodalEmoji').textContent = r.emoji;
+document.getElementById('rmodalTitle').textContent = r.title;
+document.getElementById('rmodalDesc').textContent = r.desc;
+
+document.getElementById('rmodalStats').innerHTML = `
+<div class="rstat"><span class="rstat-val">${r.time}m</span><span class="rstat-label">Prep Time</span></div>
+<div class="rstat"><span class="rstat-val">$${r.cost.toFixed(2)}</span><span class="rstat-label">Per Serving</span></div>
+<div class="rstat"><span class="rstat-val">${r.calories}</span><span class="rstat-label">Calories</span></div>
+<div class="rstat"><span class="rstat-val">${r.protein}g</span><span class="rstat-label">Protein</span></div>
+`;
+
+document.getElementById('rmodalIngredients').innerHTML = r.ingredients.map(ing => `
+<li><input type="checkbox" class="ing-check"> <span>${ing}</span></li>
+`).join('');
+
+document.getElementById('rmodalSteps').innerHTML = r.steps.map((s, i) => `
+<li class="step-item">
+<div class="step-num">${i + 1}</div>
+<div class="step-text">${s}</div>
+</li>
+`).join('');
+
+document.getElementById('rmodalTip').innerHTML = `
+<div class="tip-box-title">💡 Chef's Pro Tip</div>
+<p>${r.tip}</p>
+`;
+
+document.getElementById('recipeModal').classList.add('open');
+document.body.style.overflow = 'hidden';
+}
+
+// ─── AI CHAT ──────────────────────────────────────────────────────────────────
+function openAI() {
+document.getElementById('aiModal').classList.add('open');
+document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+document.getElementById(id).classList.remove('open');
+document.body.style.overflow = '';
+}
+
+function closeOnOverlay(event, id) {
+if (event.target.id === id) closeModal(id);
+}
+
+function sendSuggestion(el) {
+document.getElementById('chatInput').value = el.textContent;
+sendChat();
+}
+
+async function sendChat() {
+const input = document.getElementById('chatInput');
+const msg = input.value.trim();
+if (!msg || isAIChatting) return;
+
+input.value = '';
+isAIChatting = true;
+document.getElementById('chatSendBtn').disabled = true;
+document.getElementById('chatSuggestions').style.display = 'none';
+
+appendMsg(msg, 'user');
+chatHistory.push({ role: 'user', content: msg });
+
+const loadingEl = appendMsg('', 'ai loading');
+loadingEl.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+try {
+const systemPrompt = `You are Chef AI, a warm, expert culinary coach specializing in college dorm cooking. You know everything about cooking with minimal equipment (microwaves, hot plates, rice cookers, kettles), tight budgets ($1–$10/meal), limited ingredients, and small spaces.
+
+Your personality: encouraging, practical, occasionally funny, never condescending. You understand students are busy, broke, and sometimes hungry at 2am.
+
+ALWAYS:
+- Give specific, actionable advice
+- Suggest exact ingredient quantities when relevant
+- Mention specific dorm-safe cooking techniques
+- Include nutrition tips (protein content, energy, etc.)
+- Keep responses concise (3–5 short paragraphs max)
+- Use emojis sparingly but effectively
+- If they list ingredients, suggest a specific recipe or two
+- If they ask about nutrition, give actual numbers
+- If they ask about equipment, give creative uses for dorm appliances
+
+You know these available recipes in the DormEats database: ${RECIPES.map(r => r.title).join(', ')}`;
+
+const response = await fetch('https://api.anthropic.com/v1/messages', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+model: 'claude-sonnet-4-20250514',
+max_tokens: 1000,
+system: systemPrompt,
+messages: chatHistory
+})
+});
+
+const data = await response.json();
+const aiText = data.content?.map(c => c.text || '').join('') || "Sorry, I couldn't connect right now. Try again!";
+
+loadingEl.className = 'msg ai';
+loadingEl.textContent = aiText;
+chatHistory.push({ role: 'assistant', content: aiText });
+
+} catch (err) {
+loadingEl.className = 'msg ai';
+loadingEl.textContent = "Hmm, having trouble connecting to my recipe brain. Check your connection and try again! In the meantime, browse the recipes — there's definitely something good for you. 🍳";
+}
+
+isAIChatting = false;
+document.getElementById('chatSendBtn').disabled = false;
+scrollChat();
+}
+
+function appendMsg(text, type) {
+const messages = document.getElementById('chatMessages');
+const el = document.createElement('div');
+el.className = `msg ${type}`;
+el.textContent = text;
+messages.appendChild(el);
+scrollChat();
+return el;
+}
+
+function scrollChat() {
+const messages = document.getElementById('chatMessages');
+messages.scrollTop = messages.scrollHeight;
+}
+</script>
+</body>
+</html>
